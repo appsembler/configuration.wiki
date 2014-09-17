@@ -8,16 +8,16 @@
 6. Once you have the ID, look for its IP address with: `docker inspect -f "{{ .NetworkSettings.IPAddress }}" <ID>`
 7. Now that you have the IP address, you can use SSH to login to the container, or to execute a command inside it:
     
-
+    
     curl -o insecure_key -fSL https://github.com/phusion/baseimage-docker/raw/master/image/insecure_key
     chmod 600 insecure_key
     login to the container
     ssh -i insecure_key root@<IP address>
     Running a command inside the container
     ssh -i insecure_key root@<IP address> echo hello world
-
+    
 
 ## Inside the docker container
 
 5. `apt-get update && apt-get install -y python-dev python-setuptools python-apt gcc && easy_install pip`
-6. `cd ~/configuration && pip install -r requirements.txt`
+6. `cd /configuration && pip install -r requirements.txt`
