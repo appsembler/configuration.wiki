@@ -3,7 +3,7 @@
 1. Launch a Docker application droplet on DO or use a local Vagrant box (4gb ram recommended)
 2. Pull the phusion baseimage we base our container on: `docker pull phusion/baseimage`
 3. Clone the configuration repo: `git clone https://github.com/appsembler/configuration.git -b docker ~/configuration`
-4. Run the image: `docker run -i -t -v ~/configuration:/configuration phusion/baseimage /sbin/my_init --enable-insecure-key`
+4. Run the image: `docker run -i -t -d -v ~/configuration:/configuration phusion/baseimage /sbin/my_init --enable-insecure-key`
 5. Find out the ID of the container that you just ran: `docker ps`
 6. Once you have the ID, look for its IP address with: `docker inspect -f "{{ .NetworkSettings.IPAddress }}" <ID>`
 7. Now that you have the IP address, you can use SSH to login to the container, or to execute a command inside it:
