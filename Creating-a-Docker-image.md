@@ -19,5 +19,6 @@
 
 ## Inside the docker container
 
-5. `apt-get update && apt-get install -y python-dev python-setuptools python-apt gcc && easy_install pip`
-6. `cd /configuration && pip install -r requirements.txt`
+5. Install required base packages: `apt-get update && apt-get install -y python-dev python-setuptools python-apt gcc && easy_install pip`
+6. Install ansible and its dependencies: `cd /configuration && pip install -r requirements.txt`
+7. Run the playbook `cd playbooks && ansible-playbook -vv -c local -i "127.0.0.1," vagrant-fullstack.yml`
