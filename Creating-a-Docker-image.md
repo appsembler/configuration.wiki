@@ -3,17 +3,13 @@
 1. Launch a Docker application droplet on Digital Ocean or use a local Vagrant box (4gb ram recommended)
 
 2. Pull the phusion baseimage we base our container on: 
-
 ```
 $ docker pull phusion/baseimage
 ```
-
 3. Clone the configuration repo 
-
 ```
 $ git clone https://github.com/appsembler/configuration.git -b docker_release ~/configuration`
 ```
-
 4. Run the image
 
 ```
