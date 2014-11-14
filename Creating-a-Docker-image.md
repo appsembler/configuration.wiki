@@ -48,16 +48,20 @@ $ apt-get update && apt-get install -y python-dev python-setuptools python-apt g
 **Install Ansible and its dependencies**
 
 ```
-$ cd ~/configuration && pip install -r requirements.txt
+$ cd /configuration && pip install -r requirements.txt
 ```
 
 **Run the playbook**
+
+edX Full
 
 ```
 $ cd playbooks && ansible-playbook -vv -c local -i "127.0.0.1," docker_full.yml
 ```
 
 or
+
+edX Lite
 
 ```
 $ cd playbooks && ansible-playbook -vv -c local -i "127.0.0.1," docker_lite.yml
