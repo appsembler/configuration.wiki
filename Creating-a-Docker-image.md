@@ -66,3 +66,17 @@ edX Lite
 ```
 $ cd playbooks && ansible-playbook -vv -c local -i "127.0.0.1," docker_lite.yml
 ```
+
+## Creating an image
+
+Since we're not using a Dockerfile, but rather bootstrapping the container with Ansible, we need to commit the Docker container with a few extra parameters in order to create a Docker image.
+
+```
+$ docker commit -a "Your Name <your@email.com>" -run '{"Cmd":["/sbin/my_init", "--enable-insecure-key"]}' "PortSpecs":["80", "18010"]}' <container_id> appsembler/edx-lite:aspen
+```
+
+## Push the image to the Docker Hub
+
+```
+$ docker push appsembler/edx-lite:aspen
+```
