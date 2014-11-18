@@ -14,7 +14,7 @@ $ git clone https://github.com/appsembler/configuration.git -b docker_release ~/
 
 **Run the image**
 ```
-$ docker run -i -t -d -v ~/configuration:/configuration phusion/baseimage /sbin/my_init --enable-insecure-key
+$ docker run -i -t -p :80 -p :18010 -p :18020 -d -v ~/configuration:/configuration phusion/baseimage /sbin/my_init --enable-insecure-key
 ```
 
 **Find out the ID of the container that you just ran**
@@ -31,10 +31,10 @@ $ docker inspect -f "{{ .NetworkSettings.IPAddress }}" <ID>
 **Now that you have the IP address, you can use SSH to login to the container, or to execute a command inside it**
     
 ```bash
-curl -o insecure_key -fSL https://github.com/phusion/baseimage-docker/raw/master/image/insecure_key
-chmod 600 insecure_key
+curl -o ~/insecure_key -fSL https://github.com/phusion/baseimage-docker/raw/master/image/insecure_key
+chmod 600 ~/insecure_key
 #login to the container
-ssh -i insecure_key root@<IP address>
+ssh -i ~/insecure_key root@<IP address>
 ```
 
 ## Inside the docker container
