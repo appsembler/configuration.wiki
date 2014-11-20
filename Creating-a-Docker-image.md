@@ -8,14 +8,12 @@ $ docker pull phusion/baseimage
 ```
 
 **Clone the configuration repo** 
-```
-$ git clone https://github.com/appsembler/configuration.git -b docker_release ~/configuration
-```
+`$ git clone https://github.com/appsembler/configuration.git -b docker_release ~/configuration`
 
 **Run the image**
-```
-$ docker run -i -t -p :80 -p :18010 -p :18020 -d -v ~/configuration:/configuration phusion/baseimage /sbin/my_init --enable-insecure-key
-```
+
+`$ docker run -i -t -p :80 -p :18010 -p :18020 -d -v ~/configuration:/configuration phusion/baseimage /sbin/my_init --enable-insecure-key
+`
 
 **Find out the ID of the container that you just ran**
 ```
