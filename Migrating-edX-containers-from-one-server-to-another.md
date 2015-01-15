@@ -3,7 +3,7 @@
 2. Download the backup script: `curl -O <address> && chmod +x backup_edx.sh`
 3. Download the SSH key for SSHing into the container: `curl -o insecure_key -fSL https://github.com/phusion/baseimage-docker/raw/master/image/insecure_key && chmod 600 insecure_key`
 4. Run the backup script with the container ID or name as a parameter: `backup_edx.sh <container_id>`
-5. Temporarily add the insecure key to your authorized_keys SSH file: `cat insecure_key >> .ssh/authorized_keys`
+5. Temporarily add the insecure public key to your authorized_keys SSH file: `curl https://raw.githubusercontent.com/phusion/baseimage-docker/master/image/insecure_key.pub >> .ssh/authorized_keys`
 
 # 2. Transfer and restore backups
 1. Launch a new instance of edX on [Appsembler Launcher](http://launcher.appsembler.com)
