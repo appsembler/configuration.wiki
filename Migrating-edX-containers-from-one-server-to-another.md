@@ -12,6 +12,7 @@
 4. Transfer the backups: `scp -i insecure_key root@<old_server_ip>:edx_\* .`
 5. Run the restore script with the container name (it's in the deployed app URL) as a parameter: `restore_edx.sh <container_name>` (container name: openedxliteXXXXXX)
 6. (optional) If course assets are missing, after all the above, export the courses in the CMS of the old site and import them in the CMS of the new site.
+7. Delete the insecure key from the old server `ssh root@<old_server_ip>`, `vim .ssh/authorized_keys`
 
 # 3. Change the routing to use the old URL on new container
 1. Find the new deployment in the Launcher admin and copy the field "Remote container ID"
