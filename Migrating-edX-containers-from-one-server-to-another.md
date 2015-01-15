@@ -1,0 +1,14 @@
+# 1. Making backups
+1. SSH into your old docker server: `ssh root@<old_server_ip>`
+2. Download the backup script: `curl -O <address> && chmod +x backup_edx.sh`
+3. Download the SSH key for SSHing into the container: `curl -o insecure_key -fSL https://github.com/phusion/baseimage-docker/raw/master/image/insecure_key && chmod 600 insecure_key`
+4. Run the backup script with the container ID or name as a parameter: `backup_edx.sh <container_id>`
+5. Temporarily add the insecure key to your authorized_keys SSH file: `cat insecure_key >> .ssh/authorized_keys`
+
+# 2. Transfer and restore backups
+1. Launch a new instance of edX on [Appsembler Launcher](http://launcher.appsembler.com)
+2. SSH into your new docker server: `ssh root@<new_server_ip>`
+3. Download the SSH key: `curl -o insecure_key -fSL https://github.com/phusion/baseimage-docker/raw/master/image/insecure_key && chmod 600 insecure_key`
+4. Transfer the backups: `scp -i insecure_key root@<old_server_ip>:edx_\* .`
+5. Run the restore script with the container name (it's in the deployed app URL) as a parameter: `restore_edx.sh <container_name>` (container name: openedxliteXXXXXX)
+6. (optional) If course assets are missing, after all the above, export the courses in the CMS of the old site and import them in the CMS of the new site.
