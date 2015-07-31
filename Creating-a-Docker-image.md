@@ -29,7 +29,7 @@ $ docker inspect -f "{{ .NetworkSettings.IPAddress }}" <ID>
 **Now that you have the IP address, you can use SSH to login to the container, or to execute a command inside it**
     
 ```bash
-curl -o ~/insecure_key -fSL https://github.com/phusion/baseimage-docker/raw/master/image/insecure_key
+curl -o ~/insecure_key -fSL https://raw.githubusercontent.com/phusion/baseimage-docker/master/image/services/sshd/keys/insecure_key
 chmod 600 ~/insecure_key
 #login to the container
 ssh -i ~/insecure_key root@<IP address>
